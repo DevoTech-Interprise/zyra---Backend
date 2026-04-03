@@ -47,5 +47,21 @@ $router->group(['prefix' => 'api'], function () use ($router) {
             'ReportController@dashboard'
         );
         // Dashboard routes
+
+        // Balance routes
+        $router->post(
+            '/cash/open',
+            'CashRegisterController@open'
+        );
+        $router->post(
+            '/cash/close',
+            'CashRegisterController@close'
+        );
+        $router->get(
+            '/cash/current',
+            'CashRegisterController@current'
+        );
+
+        // Balance routes
     });
 });
