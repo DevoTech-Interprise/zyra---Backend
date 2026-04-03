@@ -29,7 +29,7 @@ $router->group(['prefix' => 'api'], function () use ($router) {
         $router->get('/products', 'ProductController@index');
 
         $router->post('/products', [
-            'middleware' => 'subscription',
+            'middleware' => ['subscription', 'role:admin,manager'],
             'uses' => 'ProductController@store'
         ]);
         // Product routes
@@ -44,22 +44,34 @@ $router->group(['prefix' => 'api'], function () use ($router) {
         // Dashboard routes
         $router->get(
             '/dashboard',
-            'ReportController@dashboard'
+            [
+                'middleware' => ['subscription', 'role:admin,manager'],
+                'uses' => 'DashboardController@index'
+            ]
         );
         // Dashboard routes
 
         // Balance routes
         $router->post(
             '/cash/open',
-            'CashRegisterController@open'
+            [
+                'middleware' => ['subscription', 'role:admin,manager,seler'],
+                'uses' => 'CashRegisterController@open'
+            ]
         );
         $router->post(
             '/cash/close',
-            'CashRegisterController@close'
+            [
+                'middleware' => ['subscription', 'role:admin,manager'],
+                'uses' => 'CashRegisterController@close'
+            ]
         );
         $router->get(
             '/cash/current',
-            'CashRegisterController@current'
+            [
+                'middleware' => ['subscription', 'role:admin,manager'],
+                'uses' => 'CashRegisterController@current'
+            ]
         );
 
         // Balance routes

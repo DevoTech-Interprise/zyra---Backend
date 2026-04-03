@@ -80,6 +80,7 @@ $app->configure('database');
 $app->routeMiddleware([
     'auth' => App\Http\Middleware\Authenticate::class,
     'subscription' => App\Http\Middleware\CheckSubscription::class,
+    'role' => App\Http\Middleware\RoleMiddleware::class,
 ]);
 
 /*
