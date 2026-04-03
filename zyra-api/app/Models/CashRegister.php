@@ -8,6 +8,8 @@ class CashRegister extends BaseModel
 {
     use MultiTenant;
 
+    protected $table = 'cash_register';
+
     protected $fillable = [
         'company_id',
         'user_id',
